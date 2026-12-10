@@ -8,7 +8,7 @@ aiosqlite==0.22.1
     # via
     #   -r requirements.in
     #   langgraph-checkpoint-sqlite
-alembic==1.20.0
+alembic==1.20.1
     # via -r requirements.in
 annotated-doc==0.0.5
     # via fastapi
@@ -16,6 +16,7 @@ annotated-types==0.8.0
     # via pydantic
 anyio==4.15.1
     # via
+    #   fastapi
     #   httpx
     #   httpx2
     #   langsmith
@@ -28,8 +29,6 @@ argon2-cffi-bindings==26.1.0
     # via argon2-cffi
 ast-serialize==0.12.1
     # via mypy
-babel==2.18.0
-    # via courlan
 bidict==0.24.1
     # via python-socketio
 blinker==1.9.0
@@ -38,20 +37,20 @@ brotli==1.2.0
     # via geventhttpclient
 build==1.6.1
     # via pip-tools
-certifi==2026.7.22
+certifi==2026.11.20
     # via
     #   geventhttpclient
     #   httpcore
     #   httpx
+    #   langchain-core
+    #   locust
     #   requests
     #   trafilatura
 cffi==2.1.1
-    # via
-    #   argon2-cffi-bindings
-    #   gevent
+    # via argon2-cffi-bindings
 cfgv==3.5.0
     # via pre-commit
-charset-normalizer==3.5.2
+charset-normalizer==3.5.3
     # via
     #   htmldate
     #   requests
@@ -62,20 +61,15 @@ click==8.5.0
     #   flask
     #   pip-tools
     #   uvicorn
-colorama==0.4.6 ; sys_platform == "win32"
-    # via
-    #   -r requirements-dev.in
-    #   build
-    #   pytest
 configargparse==1.8.0
     # via locust
-courlan==1.4.0
+courlan==1.5.0
     # via trafilatura
 coverage==7.16.2
     # via pytest-cov
 dateparser==1.4.3
     # via htmldate
-ddgs==9.16.0
+ddgs==9.16.1
     # via -r requirements.in
 distlib==0.4.3
     # via virtualenv
@@ -83,9 +77,9 @@ distro==1.9.0
     # via langsmith
 dnspython==2.8.0
     # via email-validator
-email-validator==2.3.0
+email-validator==2.4.0
     # via -r requirements.in
-fastapi==0.142.2
+fastapi==0.165.2
     # via -r requirements.in
 filelock==4.0.10
     # via
@@ -126,14 +120,14 @@ httpcore2==2.13.1
     # via httpx2
 httptools==0.8.0
     # via uvicorn
-httpx==0.28.1
+httpx==0.29.0
     # via
     #   -r requirements.in
     #   langchain-core
     #   langgraph-sdk
 httpx2==2.13.1
     # via langsmith
-hypothesis==6.168.3
+hypothesis==6.170.32
     # via -r requirements-dev.in
 identify==2.6.20
     # via pre-commit
@@ -153,12 +147,12 @@ jinja2==3.1.6
 jsonpatch==1.33
     # via langchain-core
 jsonpointer==3.1.1
-    # via jsonpatch
-justext==3.0.2
-    # via trafilatura
+    # via
+    #   jsonpatch
+    #   langchain-core
 langchain==1.4.3
     # via -r requirements.in
-langchain-core==1.6.6
+langchain-core==1.9.2
     # via
     #   -r requirements.in
     #   langchain
@@ -166,43 +160,39 @@ langchain-core==1.6.6
     #   langgraph-checkpoint
     #   langgraph-prebuilt
     #   langgraph-sdk
-langchain-protocol==0.0.19
+langchain-protocol==0.0.22
     # via
     #   langchain-core
     #   langgraph-sdk
-langgraph==1.2.12
+langgraph==1.2.25
     # via
     #   -r requirements.in
     #   langchain
-langgraph-checkpoint==4.2.0
+langgraph-checkpoint==4.3.2
     # via
     #   langgraph
     #   langgraph-checkpoint-postgres
     #   langgraph-checkpoint-sqlite
     #   langgraph-prebuilt
-langgraph-checkpoint-postgres==3.1.2
+langgraph-checkpoint-postgres==3.2.1
     # via -r requirements.in
-langgraph-checkpoint-sqlite==3.1.1
+langgraph-checkpoint-sqlite==3.1.3
     # via -r requirements.in
-langgraph-prebuilt==1.1.0
+langgraph-prebuilt==1.1.3
     # via langgraph
-langgraph-sdk==0.4.5
+langgraph-sdk==0.4.15
     # via langgraph
-langsmith==0.14.4
+langsmith==0.16.10
     # via langchain-core
 librt==0.16.0
     # via mypy
-locust==2.46.6
+locust==2.48.0
     # via -r requirements-dev.in
 lxml==6.1.3
     # via
     #   ddgs
     #   htmldate
-    #   justext
-    #   lxml-html-clean
     #   trafilatura
-lxml-html-clean==0.4.5
-    # via lxml
 mako==1.4.3
     # via alembic
 markupsafe==3.0.4
@@ -213,13 +203,13 @@ markupsafe==3.0.4
     #   werkzeug
 msgpack==1.2.3
     # via locust
-mypy==2.4.0
+mypy==2.4.1
     # via -r requirements-dev.in
 mypy-extensions==1.1.0
     # via mypy
 nodeenv==1.11.0
     # via pre-commit
-numpy==2.5.3
+numpy==2.5.5
     # via
     #   -r requirements.in
     #   rank-bm25
@@ -266,7 +256,7 @@ packaging==26.3
     #   wheel
 pathspec==1.1.1
     # via mypy
-pip-tools==7.6.1
+pip-tools==7.7.0
     # via -r requirements-dev.in
 platformdirs==4.12.3
     # via virtualenv
@@ -274,7 +264,7 @@ pluggy==1.6.0
     # via
     #   pytest
     #   pytest-cov
-pre-commit==4.6.2
+pre-commit==4.7.0
     # via -r requirements-dev.in
 primp==2.0.1
     # via ddgs
@@ -286,17 +276,17 @@ protobuf==7.36.2
     #   opentelemetry-proto
 psutil==7.2.2
     # via locust
-psycopg==3.3.6
+psycopg==3.3.9
     # via
     #   -r requirements.in
     #   langgraph-checkpoint-postgres
-psycopg-binary==3.3.6
+psycopg-binary==3.3.9
     # via psycopg
 psycopg-pool==3.3.3
     # via langgraph-checkpoint-postgres
 pycparser==3.0
     # via cffi
-pydantic==2.13.5
+pydantic==2.14.4
     # via
     #   -r requirements.in
     #   fastapi
@@ -305,9 +295,9 @@ pydantic==2.13.5
     #   langgraph
     #   langsmith
     #   pydantic-settings
-pydantic-core==2.46.5
+pydantic-core==2.50.5
     # via pydantic
-pydantic-settings==2.15.0
+pydantic-settings==2.16.4
     # via -r requirements.in
 pygments==2.21.0
     # via pytest
@@ -317,13 +307,13 @@ pyproject-hooks==1.3.3
     # via
     #   build
     #   pip-tools
-pytest==9.1.1
+pytest==9.2.0
     # via
     #   -r requirements-dev.in
     #   locust
     #   pytest-asyncio
     #   pytest-cov
-pytest-asyncio==1.4.0
+pytest-asyncio==1.5.0
     # via -r requirements-dev.in
 pytest-cov==7.1.0
     # via -r requirements-dev.in
@@ -341,16 +331,12 @@ python-engineio==4.14.0
     # via
     #   locust
     #   python-socketio
-python-multipart==0.0.32
+python-multipart==0.0.34
     # via -r requirements.in
 python-socketio==5.17.0
     # via locust
 pytz==2026.5
     # via dateparser
-pywin32==312 ; sys_platform == "win32"
-    # via
-    #   -r requirements-dev.in
-    #   locust
 pyyaml==6.0.3
     # via
     #   langchain-core
@@ -360,7 +346,7 @@ pyzmq==27.2.0
     # via locust
 rank-bm25==0.2.2
     # via -r requirements.in
-redis==8.1.0
+redis==8.2.0
     # via -r requirements.in
 regex==2026.9.29
     # via dateparser
@@ -372,7 +358,7 @@ requests==2.34.2
     #   requests-toolbelt
 requests-toolbelt==1.0.0
     # via langsmith
-ruff==0.16.10
+ruff==0.17.6
     # via -r requirements-dev.in
 simple-websocket==1.1.0
     # via python-engineio
@@ -382,15 +368,15 @@ sniffio==1.3.1
     # via langsmith
 sortedcontainers==2.4.0
     # via hypothesis
-sqlalchemy==2.1.3
+sqlalchemy==2.1.10
     # via
     #   -r requirements.in
     #   alembic
-sqlglot==30.21.0
+sqlglot==30.38.0
     # via -r requirements.in
 sqlite-vec==0.1.9
     # via langgraph-checkpoint-sqlite
-sse-starlette==3.5.0
+sse-starlette==3.7.1
     # via -r requirements.in
 starlette==1.7.0
     # via
@@ -398,13 +384,11 @@ starlette==1.7.0
     #   sse-starlette
 structlog==26.1.0
     # via -r requirements.in
-tenacity==9.1.4
+tenacity==9.2.1
     # via
     #   -r requirements.in
     #   langchain-core
-tld==0.13.2
-    # via courlan
-trafilatura==2.3.0
+trafilatura==2.4.0
     # via -r requirements.in
 truststore==0.10.4
     # via
@@ -426,6 +410,7 @@ typing-extensions==4.16.0
     #   psycopg-pool
     #   pydantic
     #   pydantic-core
+    #   pydantic-settings
     #   sqlalchemy
     #   typing-inspection
 typing-inspection==0.4.4
@@ -433,16 +418,13 @@ typing-inspection==0.4.4
     #   fastapi
     #   pydantic
     #   pydantic-settings
-tzdata==2026.5
-    # via
-    #   psycopg
-    #   tzlocal
 tzlocal==5.4.4
     # via dateparser
 urllib3==2.8.0
     # via
     #   courlan
     #   htmldate
+    #   locust
     #   opentelemetry-exporter-http-transport
     #   requests
     #   trafilatura
@@ -450,8 +432,10 @@ uuid-utils==0.17.1
     # via
     #   langchain-core
     #   langsmith
-uvicorn==0.54.0
+uvicorn==0.55.0
     # via -r requirements.in
+uvloop==0.24.0
+    # via uvicorn
 virtualenv==21.14.5
     # via pre-commit
 watchfiles==1.3.0
